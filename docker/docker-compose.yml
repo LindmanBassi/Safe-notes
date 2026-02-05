@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: safenotes-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: safenotesdb
+      MYSQL_USER: safenotes
+      MYSQL_PASSWORD: safenotes
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  db-data:
